@@ -1,90 +1,91 @@
-# AI Projects
+# AI-Assisted Projects
 
-A collection of browser-based games and experiments built with web technologies.
+A collection of browser-based games and experimental projects developed with a combination of personal programming, problem-solving, and AI-assisted development.
 
-The projects are hosted with **GitHub Pages**, so you can play them directly in your browser without installing anything.
+This repository serves as a home for projects built to explore ideas, practice development, experiment with technologies, and turn concepts into working applications.
 
-## Play the Games
+## 🎮 Projects
 
-| Project | Description | Play |
-|---|---|---|
-| **Orbit-Hopper** | A browser-based game project. | [Play Orbit-Hopper](https://md-manam-khan.github.io/AI-Projects/Orbit-Hopper/) |
-| **Manam-Tosser** | A browser-based game project. | [Play Manam-Tosser](https://md-manam-khan.github.io/AI-Projects/Manam-Tosser/) |
+### 1. Orbit Hopper
 
-## Projects
+A browser-based game featuring space-themed gameplay.
 
-### Orbit-Hopper
+- **Live Demo:** [Play Orbit Hopper](https://md-manam-khan.github.io/AI-Assisted-Projects/Orbit-Hopper/)
+- **Source Code:** [Orbit-Hopper](./Orbit-Hopper/)
 
-- **Live game:** [Play Orbit-Hopper](https://md-manam-khan.github.io/AI-Projects/Orbit-Hopper/)
-- **Source:** [`Orbit-Hopper/`](./Orbit-Hopper/)
+### 2. Manam Tosser
 
-### Manam-Tosser
+A browser-based tossing game.
 
-- **Live game:** [Play Manam-Tosser](https://md-manam-khan.github.io/AI-Projects/Manam-Tosser/)
-- **Source:** [`Manam-Tosser/`](./Manam-Tosser/)
+- **Live Demo:** [Play Manam Tosser](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/)
+- **Source Code:** [Manam-Tosser](./Manam-Tosser/)
 
-## Repository Structure
+## 🌐 Play the Games
+
+Visit the project homepage:
+
+**[AI-Assisted Projects – Game Collection](https://md-manam-khan.github.io/AI-Assisted-Projects/)**
+
+## 📁 Repository Structure
 
 ```text
-AI-Projects/
+AI-Assisted-Projects/
+│
 ├── Orbit-Hopper/
 │   ├── assets/
 │   ├── css/
 │   ├── icons/
 │   ├── js/
-│   ├── tools/
-│   ├── index.html
-│   └── ...
+│   └── index.html
+│
 ├── Manam-Tosser/
 │   ├── index.html
 │   ├── script.js
 │   ├── style.css
-│   └── ...
+│   └── icon.png
+│
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-Each game is kept in its own directory, with its own entry point and supporting files.
+## 🚀 Running Locally
 
-## Run Locally
+These projects are browser-based and can be tested locally.
 
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/Md-Manam-Khan/AI-Projects.git
-   ```
-
-2. Open the project folder:
+1. Clone the repository:
 
    ```bash
-   cd AI-Projects
+   git clone https://github.com/Md-Manam-Khan/AI-Assisted-Projects.git
    ```
 
-3. Open either game's `index.html` in your browser for a quick local test.
+2. Navigate into the project directory:
 
-For testing Progressive Web App features such as service workers, use a local development server rather than opening the HTML file directly.
+   ```bash
+   cd AI-Assisted-Projects
+   ```
 
-## Deployment
+3. Open the individual game's `index.html` file in a browser, or use a local development server if required.
 
-The repository is published using [GitHub Pages](https://pages.github.com/).
+## 🛠️ Technologies
 
-- **Collection:** https://md-manam-khan.github.io/AI-Projects/
-- **Orbit-Hopper:** https://md-manam-khan.github.io/AI-Projects/Orbit-Hopper/
-- **Manam-Tosser:** https://md-manam-khan.github.io/AI-Projects/Manam-Tosser/
+Technologies vary between projects. The collection currently includes:
 
-The game files use relative paths so they can be served from their respective subdirectories.
-
-## Technologies
-
-The projects in this repository use browser technologies, including:
-
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
+- Browser APIs
 
-The exact implementation and supporting tools may differ between projects.
+## 🤖 AI-Assisted Development
 
-## License
+AI tools are used as development assistants for tasks such as brainstorming, exploring implementation approaches, debugging, and improving code.
 
-This repository includes a root-level MIT License. Individual project directories may also contain their own `LICENSE` files. Please check the applicable license before reusing or redistributing a project's code or assets.
+The goal is to use AI as a development aid while continuing to understand, review, test, and take responsibility for the resulting projects.
+
+## 📄 License
+
+This repository is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+
+---
+
+**Developed by [Md. Manam Khan](https://github.com/Md-Manam-Khan)**
