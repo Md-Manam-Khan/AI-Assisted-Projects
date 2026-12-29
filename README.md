@@ -22,6 +22,15 @@ A spinning-wheel game with regular selection, ranked elimination, and best-of-th
 - **Source:** [Open the project folder](./Manam-Tosser/)
 - **Documentation:** [Manam Tosser README](./Manam-Tosser/README.md)
 
+## 🎮 Play the Games
+
+| Game | Play Online |
+|---|---|
+| Orbit Hopper | [▶ Play Now](https://md-manam-khan.github.io/AI-Assisted-Projects/Orbit-Hopper/) |
+| Manam Tosser | [▶ Play Now](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/) |
+
+[🌐 Visit the Game Launcher](https://md-manam-khan.github.io/AI-Assisted-Projects/)
+
 ## Repository Structure
 
 ```text
@@ -86,15 +95,6 @@ The projects use:
 - Vanilla JavaScript
 - Canvas 2D and browser APIs
 - Web App Manifests and Service Workers
-
-## 🎮 Play the Games
-
-| Game | Play Online |
-|---|---|
-| Orbit Hopper | [▶ Play Now](https://md-manam-khan.github.io/AI-Assisted-Projects/Orbit-Hopper/) |
-| Manam Tosser | [▶ Play Now](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/) |
-
-[🌐 Visit the Game Launcher](https://md-manam-khan.github.io/AI-Assisted-Projects/)
 
 ## AI-Assisted Development
 
