@@ -1,171 +1,89 @@
-# 🎰 Manam Tosser
+# Manam Tosser
 
-A fun, interactive spin-based web game built with HTML, CSS, and vanilla JavaScript. Players compete in different modes — **Regular Spin**, **Ranked Elimination**, and **Best of 3** — all decided by a canvas-rendered spinning wheel.
+Manam Tosser is a browser-based spinning-wheel game for casual player selection and small competitions. It includes three modes: a single winner selection, ranked elimination, and a two-player best-of-three match.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
-![PWA](https://img.shields.io/badge/PWA-Installable-5A0FC8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-live-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+**Play:** [Manam Tosser on GitHub Pages](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/)
 
-🚀 **Live Demo:** [Play Manam Tosser](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/)
+## Features
 
-> Part of my AI-Assisted Projects collection: built with help from AI tools.
+- **Regular:** one spin selects a winner from the entered players.
+- **Ranked Elimination:** each spin eliminates one player until one winner remains, then displays the full ranking.
+- **Best of 3:** a two-player match that ends as soon as one player wins two rounds.
+- Canvas-rendered wheel with animated deceleration.
+- Player-name validation, including empty names and case-insensitive duplicates.
+- Responsive layout for desktop and mobile screens.
+- Progressive Web App (PWA) manifest and service worker for installation and offline use after the first successful load.
+- Uses the Web Crypto API for random selection when available, with `Math.random()` as a fallback.
 
----
+## How to Play
 
-## 📖 Table of Contents
+1. Open the [live game](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/).
+2. Choose **Regular**, **Ranked Elimination**, or **Best of 3**.
+3. For Regular or Ranked mode, enter a player count between 2 and 24 and choose **Generate Players**. For Best of 3, enter the two player names.
+4. Fill in every name and press **SPIN**.
+5. Wait for the wheel to stop and show the result.
 
-- [About](#-about)
-- [Features](#-features)
-- [Game Modes](#-game-modes)
-- [How the Wheel Works](#️-how-the-wheel-works)
-- [Tech Stack](#️-tech-stack)
-- [Project Structure](#-project-structure)
-- [Installation (PWA)](#-installation-pwa)
-- [Run Locally](#️-run-locally)
-- [Known Limitations](#-known-limitations)
-- [Why This Project?](#-why-this-project)
-- [License](#-license)
+The controls are disabled while a match is running to prevent overlapping games. You can start another match after the current one finishes.
 
----
+## How the Wheel Works
 
-## 📌 About
+The game divides the canvas wheel into equal slices. Before each spin, it selects a player index using the browser's Web Crypto API when supported. The animation then rotates the wheel so that the selected slice stops beneath the fixed pointer. The displayed result is calculated from the final wheel angle, keeping the visible result and selected player in sync.
 
-**Manam Tosser** turns a simple spinning wheel into three distinct competitive formats. Enter player names, hit spin, and let the canvas-rendered wheel — complete with animated deceleration and a pointer — decide the outcome. Built entirely with vanilla JS and the HTML5 Canvas API, with no external libraries or frameworks.
+This is intended for casual games and friendly competitions. It is not an audited lottery system, and the application does not provide independently verifiable fairness proofs.
 
----
+## Technology
 
-## 🎮 Features
+- **HTML5** for the page structure and canvas element
+- **CSS3** for layout and responsive styling
+- **Vanilla JavaScript** for game state, validation, animation, and selection
+- **Canvas 2D API** for rendering the wheel
+- **Web Crypto API** where supported for random selection
+- **Web App Manifest** and **Service Worker** for PWA support
 
-- 🎡 Real-time spinning wheel animation with physics-based deceleration
-- 🏆 Ranked elimination mode — last player standing, full ranking displayed
-- ⚔️ Best of 3 duel mode — first to 2 round wins takes it
-- 🎲 Dynamic player count support (Regular & Ranked modes)
-- 🚫 Duplicate name detection before a game starts
-- 📱 Fully responsive, glassmorphism-styled UI
-- 📦 Installable as a PWA with offline support via Service Worker
-- 🔗 Fixed "Dev:Md-Manam-Khan" button (top-right) linking straight to the author's GitHub
+There is no build process or external JavaScript dependency.
 
----
-
-## 🧠 Game Modes
-
-### 🎲 Regular Mode
-- Enter any number of players
-- One spin decides a single winner
-
-### 🏆 Ranked Elimination
-- Each spin eliminates one player (the one the pointer lands on)
-- Continues round after round until one player remains
-- Displays the full elimination order as a final ranking (winner first)
-
-### ⚔️ Best of 3
-- Fixed 2-player duel
-- Plays 2 or 3 rounds
-- First to win 2 rounds is declared the winner; live score shown after every round
-
----
-
-## ⚙️ How the Wheel Works
-
-The wheel is drawn from scratch on an HTML5 `<canvas>` — each player gets an equal-angle slice, colored from a rotating 6-color palette, with their name rendered along the slice.
-
-```text
-Spin triggered
-   ↓
-Random starting angle + high initial speed
-   ↓
-requestAnimationFrame loop — speed decays each frame
-   ↓
-Once speed drops below threshold → wheel stops
-   ↓
-Final angle mapped to a slice index → winner determined
-```
-
-The stopping slice is calculated by mapping the final rotation angle against the fixed pointer position, so the visual result the player sees always matches the actual outcome — no separate "fake" animation and "real" result.
-
-> **Fairness note:** Each spin starts from a fresh random angle and decelerates over many full rotations before landing, which keeps outcomes effectively unpredictable for casual play. It's a physics-driven randomizer rather than a cryptographically verified fair-selection algorithm — worth knowing if this is ever used for anything higher-stakes than friendly competition.
-
----
-
-## 🛠️ Tech Stack
-
-- **HTML5** — structure & manifest linking
-- **CSS3** — glassmorphism UI, gradients, backdrop blur
-- **Vanilla JavaScript** — all game logic, no frameworks
-- **Canvas API** — wheel rendering and animation
-- **Service Worker** — offline caching for PWA support
-- **Web App Manifest** — installable app metadata
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Manam-Tosser/
-│
-├── index.html        → App shell, mode selector, wheel canvas
-├── style.css          → Glassmorphism styling, responsive layout
-├── script.js           → Game logic: modes, spin physics, wheel rendering
-├── manifest.json       → PWA metadata (name, icons, theme color)
-├── sw.js               → Service Worker — caches core assets for offline use
-└── icon.png            → App icon (640x640)
+├── icons/
+│   ├── icon-192.png
+│   └── icon-512.png
+├── index.html          Page structure and PWA registration
+├── icon.png            Original square app icon
+├── manifest.json       PWA metadata and correctly sized icons
+├── script.js           Validation, game modes, selection, and wheel animation
+├── style.css           Responsive interface and visual styling
+└── sw.js               Versioned offline cache
 ```
 
----
+## Run Locally
 
-## 📲 Installation (PWA)
-
-1. Open the [live site](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/) in Chrome (or any Chromium-based browser)
-2. Tap the browser menu → **Add to Home Screen / Install App**
-3. Launch it like a native app — works offline after first load 🎉
-
----
-
-## 🖥️ Run Locally
-
-Since this is a static site with no build step, you only need a local server (opening `index.html` directly via `file://` will work for the game itself, but the Service Worker requires an actual server context):
+A local HTTP server is recommended so the service worker can register. From this directory, run:
 
 ```bash
-git clone https://github.com/Md-Manam-Khan/AI-Assisted-Projects.git
-cd AI-Assisted-Projects/Manam-Tosser
-npx serve .
+python -m http.server 8000
 ```
 
-Then open the printed local address in your browser.
+Then open [http://localhost:8000](http://localhost:8000).
 
----
+You can also open `index.html` directly for a basic browser preview, but service workers and PWA installation require HTTPS or localhost.
 
-## ⚠️ Known Limitations
+## Install as a PWA
 
-- **Best of 3 is hardcoded to exactly 2 players** — the mode reads `names[0]` and `names[1]` directly, so more than 2 entered names are silently ignored.
-- **2 to 20 players** in Regular and Ranked modes; long names can spill outside their slice.
-- **Spin randomness is animation-driven**, not backed by `crypto.getRandomValues()` — sufficient for casual use, not intended for anything requiring provable fairness.
+1. Open the live game in a supported browser.
+2. Use the browser's **Install app** or **Add to Home Screen** option when available.
+3. Launch the installed app. Core app files are cached after the first successful load for offline use.
 
----
+PWA installation prompts vary by browser and device.
 
-## 🚀 Why This Project?
+## Limitations
 
-The idea was to take something as simple as "spin a wheel, get a result" and build actual competitive structure around it — elimination brackets, best-of series, live scoring — using nothing but core web technologies. No canvas libraries, no game engines, no frameworks: just the Canvas API, `requestAnimationFrame`, and vanilla DOM manipulation doing all the work.
+- Player names are limited to 24 characters.
+- Regular and Ranked modes support 2–24 players. Very large player lists can still make wheel labels crowded.
+- Best of 3 is intentionally limited to exactly two players.
+- The game is for casual selection, not regulated gambling, lotteries, or high-stakes decisions.
 
----
+## License
 
-## 🎓 Context
-
-**Type:** Personal / practice project
-**Stack:** HTML5, CSS3, JavaScript (Vanilla)
-**Focus:** Canvas rendering, animation timing, PWA fundamentals
-
----
-
-## 📜 License
-
-This project is licensed under the [MIT License](../LICENSE) — feel free to use, modify, and distribute it, just keep the original copyright notice.
-
----
-
-## 🔗 Connect
-
-Check out more of my work on my [GitHub profile](https://github.com/Md-Manam-Khan).
+This project is covered by the repository's [MIT License](../LICENSE).

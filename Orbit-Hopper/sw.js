@@ -1,60 +1,62 @@
-const CACHE = 'orbit-hopper-v4';
-
+const CACHE = "orbit-hopper-v5";
 const FILES = [
-    './',
-    'index.html',
-    'css/style.css',
-    'js/core.js',
-    'js/game.js',
-    'js/input.js',
-    'js/update.js',
-    'js/render.js',
-    'js/shop.js',
-    'js/main.js',
-    'manifest.webmanifest',
-    'icons/icon-192.png',
-    'icons/icon-512.png'
+  "./",
+  "index.html",
+  "css/style.css",
+  "js/core.js",
+  "js/game.js",
+  "js/input.js",
+  "js/update.js",
+  "js/render.js",
+  "js/shop.js",
+  "js/main.js",
+  "manifest.webmanifest",
+  "icons/icon-192.png",
+  "icons/icon-512.png"
 ];
 
-self.addEventListener('install', e => {
-    e.waitUntil(
-        caches.open(CACHE).then(cache => cache.addAll(FILES))
-    );
-    self.skipWaiting();
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(FILES))
+  );
+  self.skipWaiting();
 });
 
-self.addEventListener('activate', e => {
-    e.waitUntil(
-        caches.keys().then(keys => {
-            const oldCaches = keys.filter(
-                k => k.startsWith('orbit-hopper-') && k !== CACHE
-            );
-
-            return Promise.all(
-                oldCaches.map(k => caches.delete(k))
-            );
-        }).then(() => self.clients.claim())
-    );
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(
+      keys
+        .filter((key) => key.startsWith("orbit-hopper-") && key !== CACHE)
+        .map((key) => caches.delete(key))
+    )).then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener('fetch', e => {
-    if (
-        e.request.method !== 'GET' ||
-        new URL(e.request.url).origin !== location.origin
-    ) return;
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const requestUrl = new URL(request.url);
 
-    const opened = caches.open(CACHE);
-    let refresh;
+  if (request.method !== "GET" || requestUrl.origin !== self.location.origin) {
+    return;
+  }
 
-    e.respondWith(
-        opened.then(async cache => {
-            const hit = await cache.match(e.request);
-            const net = refresh = fetch(e.request).then(res => {
-                if (res.ok) return cache.put(e.request, res.clone()).then(() => res);
-                return res;
-            }).catch(() => hit);
-            return hit || net;
-        })
-    );
-    e.waitUntil(opened.then(() => new Promise(r => setTimeout(r))).then(() => refresh));
+  const networkRequest = fetch(request).then((response) => {
+    if (response.ok) {
+      const responseCopy = response.clone();
+      return caches.open(CACHE)
+        .then((cache) => cache.put(request, responseCopy))
+        .then(() => response);
+    }
+    return response;
+  });
+
+  event.waitUntil(networkRequest.catch(() => undefined));
+
+  event.respondWith(
+    caches.open(CACHE).then((cache) =>
+      cache.match(request).then((cachedResponse) =>
+        cachedResponse || networkRequest.catch(() => Response.error())
+      )
+    )
+  );
 });
