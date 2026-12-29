@@ -1,4 +1,4 @@
-const CACHE_NAME = "manam-tosser";
+const CACHE_NAME = "manam-tosser-v2";
 const urlsToCache = [
   "./",
   "./index.html",
@@ -12,8 +12,17 @@ self.addEventListener("install", event => {
     caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
   );
 });
+self.addEventListener("activate", event => {
+  // Delete only this game's old caches: other games share the same origin.
+  event.waitUntil(
+    caches.keys().then(keys => Promise.all(
+      keys.filter(k => k.startsWith("manam-tosser") && k !== CACHE_NAME)
+          .map(k => caches.delete(k))
+    ))
+  );
+});
 self.addEventListener("fetch", event => {
   event.respondWith(
-    caches.match(event.request).then(response => response || fetch(event.request))
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });

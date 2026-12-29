@@ -9,7 +9,9 @@ A fun, interactive spin-based web game built with HTML, CSS, and vanilla JavaScr
 ![Status](https://img.shields.io/badge/status-live-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-🚀 **Live Demo:** [md-manam-khan.github.io/Manam-Tosser](https://md-manam-khan.github.io/Manam-Tosser/)
+🚀 **Live Demo:** [Play Manam Tosser](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/)
+
+> Part of my AI-Assisted Projects collection: built with help from AI tools.
 
 ---
 
@@ -61,7 +63,7 @@ A fun, interactive spin-based web game built with HTML, CSS, and vanilla JavaScr
 
 ### ⚔️ Best of 3
 - Fixed 2-player duel
-- Plays up to 3 rounds
+- Plays 2 or 3 rounds
 - First to win 2 rounds is declared the winner; live score shown after every round
 
 ---
@@ -109,14 +111,14 @@ Manam-Tosser/
 ├── script.js           → Game logic: modes, spin physics, wheel rendering
 ├── manifest.json       → PWA metadata (name, icons, theme color)
 ├── sw.js               → Service Worker — caches core assets for offline use
-└── icon.png            → App icon (192x192 & 512x512)
+└── icon.png            → App icon (640x640)
 ```
 
 ---
 
 ## 📲 Installation (PWA)
 
-1. Open the [live site](https://md-manam-khan.github.io/Manam-Tosser/) in Chrome (or any Chromium-based browser)
+1. Open the [live site](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/) in Chrome (or any Chromium-based browser)
 2. Tap the browser menu → **Add to Home Screen / Install App**
 3. Launch it like a native app — works offline after first load 🎉
 
@@ -127,8 +129,8 @@ Manam-Tosser/
 Since this is a static site with no build step, you only need a local server (opening `index.html` directly via `file://` will work for the game itself, but the Service Worker requires an actual server context):
 
 ```bash
-git clone https://github.com/Md-Manam-Khan/Manam-Tosser.git
-cd Manam-Tosser
+git clone https://github.com/Md-Manam-Khan/AI-Assisted-Projects.git
+cd AI-Assisted-Projects/Manam-Tosser
 npx serve .
 ```
 
@@ -139,7 +141,7 @@ Then open the printed local address in your browser.
 ## ⚠️ Known Limitations
 
 - **Best of 3 is hardcoded to exactly 2 players** — the mode reads `names[0]` and `names[1]` directly, so more than 2 entered names are silently ignored.
-- **No maximum player limit enforced in code** — very large player counts will still render on the wheel but slice labels may visually overlap.
+- **2 to 20 players** in Regular and Ranked modes; long names can spill outside their slice.
 - **Spin randomness is animation-driven**, not backed by `crypto.getRandomValues()` — sufficient for casual use, not intended for anything requiring provable fairness.
 
 ---
@@ -160,7 +162,7 @@ The idea was to take something as simple as "spin a wheel, get a result" and bui
 
 ## 📜 License
 
-This project is licensed under the [MIT License](LICENSE) — feel free to use, modify, and distribute it, just keep the original copyright notice.
+This project is licensed under the [MIT License](../LICENSE) — feel free to use, modify, and distribute it, just keep the original copyright notice.
 
 ---
 

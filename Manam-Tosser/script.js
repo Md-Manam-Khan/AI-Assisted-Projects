@@ -7,6 +7,7 @@ const spinBtn = document.getElementById("spinBtn");
 const resultBox = document.getElementById("result");
 const rankBox = document.getElementById("rankBox");
 function setupMode() {
+    if (spinning) return;
     mode = document.getElementById("mode").value;
     const area = document.getElementById("inputArea");
     area.innerHTML = "";
@@ -38,6 +39,11 @@ function setupMode() {
 }
 function generatePlayers() {
     const count = parseInt(document.querySelector("#inputArea input").value);
+    if (!Number.isInteger(count) || count < 2 || count > 20) {
+        resultBox.textContent = "⚠️ Enter a number from 2 to 20.";
+        return;
+    }
+    resultBox.textContent = "";
     const area = document.getElementById("inputArea");
     area.innerHTML = "";
     inputs = [];
@@ -50,11 +56,16 @@ function generatePlayers() {
 }
 function startGame() {
     const names = getNames();
-    if (!mode || names.length === 0) return;
+    if (spinning || !mode) return;
+    if (names.length < 2) {
+        resultBox.textContent = "⚠️ Enter at least 2 player names.";
+        return;
+    }
+    rankBox.style.display = "none";
 
     const unique = new Set(names);
     if (unique.size !== names.length) {
-        resultBox.innerHTML = "⚠️ Duplicate names are not allowed!";
+        resultBox.textContent = "⚠️ Duplicate names are not allowed!";
         return;
     }
 
@@ -68,7 +79,8 @@ function getNames() {
 
 function regular(names) {
     spin(names, (winner) => {
-        resultBox.innerHTML = "🏆 Winner: " + winner;
+        setBusy(false);
+        resultBox.textContent = "🏆 Winner: " + winner;
     });
 }
 function ranked(names) {
@@ -77,15 +89,15 @@ function ranked(names) {
     function nextRound() {
         if (remaining.length === 1) {
             showRanking(eliminated, remaining[0]);
-            resultBox.innerHTML = "🏆 Winner: " + remaining[0];
+            resultBox.textContent = "🏆 Winner: " + remaining[0];
             drawWheel(remaining, 0);
-            spinning = false;
+            setBusy(false);
             return;
         }
         spin(remaining, (out) => {
             eliminated.push(out);
             remaining = remaining.filter(n => n !== out);
-            resultBox.innerHTML = "❌ Eliminated: " + out;
+            resultBox.textContent = "❌ Eliminated: " + out;
             drawWheel(remaining, 0);
             setTimeout(() => {
                 nextRound();
@@ -96,27 +108,31 @@ function ranked(names) {
 }
 function best3(names) {
     const p1 = names[0], p2 = names[1];
-    let s1 = 0, s2 = 0, r = 1;
+    let s1 = 0, s2 = 0;
     function play() {
-        if (r > 3) {
+        if (s1 === 2 || s2 === 2) {
             const w = s1 > s2 ? p1 : p2;
-            resultBox.innerHTML =
-                p1 + " - " + s1 + " &nbsp;|&nbsp; " + p2 + " - " + s2 +
-                "<br>🏆 Winner: " + w;
+            resultBox.textContent = `${p1} - ${s1} | ${p2} - ${s2} | 🏆 Winner: ${w}`;
+            setBusy(false);
             return;
         }
         spin([p1, p2], (w) => {
             if (w === p1) s1++;
             else s2++;
-            resultBox.innerHTML = p1 + " - " + s1 + " &nbsp;|&nbsp; " + p2 + " - " + s2;
-            r++;
+            resultBox.textContent = `${p1} - ${s1} | ${p2} - ${s2}`;
             play();
         });
     }
     play();
 }
+// Locks the controls for a whole game, including the gaps between rounds.
+function setBusy(busy) {
+    spinning = busy;
+    spinBtn.disabled = busy;
+    document.getElementById("mode").disabled = busy;
+}
 function spin(names, cb) {
-    spinning = true;
+    setBusy(true);
     let angle = Math.random() * Math.PI * 2;
     let speed = 0.35;
     let frame = 0;
@@ -131,7 +147,6 @@ function spin(names, cb) {
             setTimeout(() => {
                 const index = getIndex(names.length, angle);
                 cb(names[index]);
-                spinning = false;
             }, 80);
         }
     }
@@ -186,9 +201,12 @@ function getIndex(len, angle) {
 function showRanking(eliminated, winner) {
     const full = [winner, ...eliminated.reverse()];
     rankBox.style.display = "block";
-    rankBox.innerHTML =
-        "<h3>🏆 Final Ranking</h3>" +
-        full.map((n, i) => `<div>${i + 1}. ${n}</div>`).join("");
+    rankBox.innerHTML = "<h3>🏆 Final Ranking</h3>";
+    full.forEach((n, i) => {
+        const row = document.createElement("div");
+        row.textContent = `${i + 1}. ${n}`;
+        rankBox.appendChild(row);
+    });
 }
 function clearWheel() {
     ctx.clearRect(0, 0, 300, 300);

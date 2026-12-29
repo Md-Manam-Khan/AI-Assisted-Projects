@@ -15,7 +15,7 @@ A browser-based game featuring space-themed gameplay.
 
 ### 2. Manam Tosser
 
-A browser-based tossing game.
+A spinning-wheel game with Regular, Ranked Elimination and Best of 3 modes.
 
 - **Live Demo:** [Play Manam Tosser](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/)
 - **Source Code:** [Manam-Tosser](./Manam-Tosser/)
@@ -36,13 +36,18 @@ AI-Assisted-Projects/
 │   ├── css/
 │   ├── icons/
 │   ├── js/
-│   └── index.html
+│   ├── tools/
+│   ├── index.html
+│   ├── manifest.webmanifest
+│   └── sw.js
 │
 ├── Manam-Tosser/
 │   ├── index.html
 │   ├── script.js
 │   ├── style.css
-│   └── icon.png
+│   ├── icon.png
+│   ├── manifest.json
+│   └── sw.js
 │
 ├── .gitignore
 ├── LICENSE

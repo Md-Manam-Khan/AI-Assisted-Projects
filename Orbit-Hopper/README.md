@@ -4,7 +4,7 @@ A fast one-tap arcade game for the browser. Orbit a glowing anchor, tap to relea
 
 ![Orbit Hopper cover](assets/cover-landscape-1920x1080.png)
 
-**Play:** https://md-manam-khan.github.io/Orbit-Hopper/
+**Play:** https://md-manam-khan.github.io/AI-Assisted-Projects/Orbit-Hopper/
 
 ## Made by me with Claude
 
@@ -75,4 +75,4 @@ Submitted to CrazyGames and awaiting review.
 
 ## License
 
-All rights reserved unless a license file says otherwise.
+Covered by the repository’s [MIT License](../LICENSE).
