@@ -87,6 +87,15 @@ The projects use:
 - Canvas 2D and browser APIs
 - Web App Manifests and Service Workers
 
+## 🎮 Play the Games
+
+| Game | Play Online |
+|---|---|
+| Orbit Hopper | [▶ Play Now](https://md-manam-khan.github.io/AI-Assisted-Projects/Orbit-Hopper/) |
+| Manam Tosser | [▶ Play Now](https://md-manam-khan.github.io/AI-Assisted-Projects/Manam-Tosser/) |
+
+[🌐 Visit the Game Launcher](https://md-manam-khan.github.io/AI-Assisted-Projects/)
+
 ## AI-Assisted Development
 
 AI tools have been used as development assistants for planning, implementation, debugging, documentation, and code review. The project-specific READMEs provide additional context about the development process and attribution.
